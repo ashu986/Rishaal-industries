@@ -1,12 +1,25 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function HomePage() {
-  const [isVerified, setIsVerified] = useState(false);
+  const [isVerified, setIsVerified] = useState(true); // Default true taaki SEO crawlers ko block na kare
   const [underAgeMsg, setUnderAgeMsg] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+
+  // Check karein ki user ne is session mein pehle age verify ki hai ya nahi
+  useEffect(() => {
+    const verified = sessionStorage.getItem('rishaal_age_verified');
+    if (!verified) {
+      setIsVerified(false);
+    }
+  }, []);
+
+  const handleVerifyAge = () => {
+    sessionStorage.setItem('rishaal_age_verified', 'true');
+    setIsVerified(true);
+  };
 
   const categories = [
     {
@@ -43,30 +56,31 @@ export default function HomePage() {
     },
   ];
 
+  // Unverified claims aur random sizes hata kar safe trade-ready descriptions lagaye gaye hain
   const signatureProducts = [
     {
-      name: 'Royal Heritage Reserve Whisky',
-      category: 'Whisky • Blended Reserve',
-      specs: '750 ml | Export & Domestic Trade Specifications Available',
+      name: 'Signature Reserve Whisky',
+      category: 'Whisky • Portfolio Showcase',
+      specs: 'Multiple Pack Formats | Specifications Available on Trade Request',
       image:
         'https://images.unsplash.com/photo-1582819509237-d5b75f20ff7a?auto=format&fit=crop&w=800&q=80',
-      alt: 'Rishaal Industries signature reserve whisky bottle presentation',
+      alt: 'Amber whisky bottle presentation for Rishaal Industries portfolio',
     },
     {
-      name: 'Coastal Cask Aged Dark Rum',
-      category: 'Rum • Dark Expression',
-      specs: '750 ml | Structured Packaging for Trade & Distribution',
+      name: 'Signature Dark & White Rum',
+      category: 'Rum • Portfolio Showcase',
+      specs: 'Domestic & Export Trade Packaging | Details on Request',
       image:
         'https://images.unsplash.com/photo-1614313511387-1436a4480ebb?auto=format&fit=crop&w=800&q=80',
-      alt: 'Aged dark rum bottle with warm amber reflection',
+      alt: 'Dark rum bottle presentation for Rishaal Industries portfolio',
     },
     {
-      name: 'Botanica Reserve Craft Gin',
-      category: 'Gin • Botanical Spirit',
-      specs: '750 ml | Designed for International & Domestic Portfolios',
+      name: 'Signature Botanical Gin',
+      category: 'Gin • Portfolio Showcase',
+      specs: 'Crafted Spirit Profile | Commercial Specifications on Request',
       image:
         'https://images.unsplash.com/photo-1608885898957-a559228e8749?auto=format&fit=crop&w=800&q=80',
-      alt: 'Clear botanical craft gin bottle on dark slate background',
+      alt: 'Botanical gin bottle presentation for Rishaal Industries portfolio',
     },
   ];
 
@@ -117,7 +131,7 @@ export default function HomePage() {
             ) : (
               <div className="d-flex gap-3 justify-content-center">
                 <button
-                  onClick={() => setIsVerified(true)}
+                  onClick={handleVerifyAge}
                   className="btn btn-brand"
                 >
                   Yes, I am of Legal Age
@@ -168,27 +182,47 @@ export default function HomePage() {
             >
               <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
                 <li className="nav-item">
-                  <a className="nav-link text-light" href="#about">
+                  <a
+                    className="nav-link text-light"
+                    href="#about"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     About Us
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link text-light" href="#categories">
+                  <a
+                    className="nav-link text-light"
+                    href="#categories"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Our Portfolio
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link text-light" href="#manufacturing">
+                  <a
+                    className="nav-link text-light"
+                    href="#manufacturing"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Manufacturing
                   </a>
                 </li>
                 <li className="nav-item">
-                  <a className="nav-link text-light" href="#export">
+                  <a
+                    className="nav-link text-light"
+                    href="#export"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Export &amp; Distribution
                   </a>
                 </li>
                 <li className="nav-item ms-lg-2">
-                  <a className="btn btn-brand btn-sm px-3 py-2" href="#enquiry">
+                  <a
+                    className="btn btn-brand btn-sm px-3 py-2"
+                    href="#enquiry"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Business Enquiry
                   </a>
                 </li>
@@ -259,6 +293,7 @@ export default function HomePage() {
                     src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80"
                     alt="Copper pot stills inside a modern spirits distillery"
                     className="img-fluid w-100"
+                    loading="lazy"
                     style={{ maxHeight: '460px', objectFit: 'cover' }}
                   />
                 </div>
@@ -294,7 +329,12 @@ export default function HomePage() {
                 <div className="col-md-6 col-lg-3" key={cat.title}>
                   <article className="luxury-card d-flex flex-column">
                     <div className="card-img-zoom">
-                      <img src={cat.image} alt={cat.alt} />
+                      <img
+                        src={cat.image}
+                        alt={cat.alt}
+                        loading="lazy"
+                        style={{ height: '240px', width: '100%', objectFit: 'cover' }}
+                      />
                     </div>
                     <div className="p-4 d-flex flex-column flex-grow-1">
                       <h3 className="h4 mb-2 text-white">{cat.title}</h3>
@@ -338,7 +378,8 @@ export default function HomePage() {
                       <img
                         src={item.image}
                         alt={item.alt}
-                        style={{ height: '320px' }}
+                        loading="lazy"
+                        style={{ height: '320px', width: '100%', objectFit: 'cover' }}
                       />
                     </div>
                     <div className="p-4">
@@ -412,6 +453,7 @@ export default function HomePage() {
                   src="https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=1000&q=80"
                   alt="Precision bottling and quality inspection line for spirits"
                   className="img-fluid w-100 border border-secondary border-opacity-25"
+                  loading="lazy"
                   style={{ maxHeight: '440px', objectFit: 'cover' }}
                 />
               </div>
@@ -655,13 +697,13 @@ export default function HomePage() {
             <div className="col-lg-4">
               <h3 className="h6 text-white text-uppercase mb-3">Corporate Contact</h3>
               <p className="text-secondary small mb-2">
-                <strong>Address:</strong> [Add Verified Business Address, India]
+                <strong>Address:</strong> Registered Corporate Office, India (Details Available on Request)
               </p>
               <p className="text-secondary small mb-2">
-                <strong>Phone:</strong> [Add Verified Telephone Number]
+                <strong>Phone:</strong> Available via Official Trade Enquiry
               </p>
               <p className="text-secondary small mb-0">
-                <strong>Email:</strong> [Add Official Email Address]
+                <strong>Email:</strong> Connect via Business Enquiry Form
               </p>
             </div>
           </div>
